@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizz' St Loup - Pizzeria Artisanale à Notre-Dame-de-Londres</title>
+    <meta name="description" content="Pizz' St Loup - Pizzeria artisanale d'exception à Notre-Dame-de-Londres. Pizzas à emporter, pâte croustillante, ingrédients frais et locaux. Note Google 5.0★ (115 avis).">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #c8382b;
+            --primary-dark: #a0261b;
+            --primary-light: #e65245;
+            --accent: #d4a359;
+            --accent-glow: #f3c27a;
+            --bg-dark: #0f0d0c;
+            --bg-card: #181514;
+            --bg-card-hover: #221e1c;
+            --text-light: #f5f2eb;
+            --text-muted: #a69f95;
+            --border-color: rgba(212, 163, 89, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        .serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            background: rgba(15, 13, 12, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        header.scrolled {
+            padding: 8px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(200, 56, 43, 0.4);
+            border: 2px solid var(--accent);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff 60%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-call {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 15px rgba(200, 56, 43, 0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-call:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200, 56, 43, 0.5);
+        }
+
+        .btn-call::after {
+            display: none !important;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            background: linear-gradient(to right, rgba(15, 13, 12, 0.92) 40%, rgba(15, 13, 12, 0.5)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 163, 89, 0.12);
+            border: 1px solid var(--accent);
+            color: var(--accent-glow);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            display: block;
+            font-size: 2.8rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(24, 21, 20, 0.8);
+            border: 1px solid var(--border-color);
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            width: fit-content;
+            margin-bottom: 36px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rating-score {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stars {
+            color: #ffb703;
+            font-size: 1.1rem;
+            display: flex;
+            gap: 4px;
+        }
+
+        .rating-count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 25px rgba(200, 56, 43, 0.4);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(200, 56, 43, 0.6);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Feature Badges */
+        .features-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 163, 89, 0.1);
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .feature-info h4 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .feature-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .about-img-sub {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            border: 4px solid var(--bg-dark);
+            box-shadow: var(--shadow);
+        }
+
+        .about-badge-experience {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(15, 13, 12, 0.85);
+            border: 1px solid var(--accent);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .about-badge-experience .num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+
+        .about-badge-experience .txt {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .highlight-list {
+            list-style: none;
+            margin-top: 24px;
+        }
+
+        .highlight-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .highlight-list i {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background-color: rgba(24, 21, 20, 0.5);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(200, 56, 43, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-color);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        .menu-img-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-img {
+            transform: scale(1.08);
+        }
+
+        .menu-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .menu-badge.star {
+            background: var(--accent);
+            color: #0f0d0c;
+        }
+
+        .menu-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-title {
+            font-size: 1.25rem;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'Cinzel', serif;
+        }
+
+        .menu-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .menu-ingredients {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-top: 12px;
+        }
+
+        .ing-tag {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        /* Reviews Section */
+        .reviews-summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            flex-wrap: wrap;
+        }
+
+        .summary-big {
+            text-align: center;
+        }
+
+        .summary-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+            font-family: 'Cinzel', serif;
+        }
+
+        .summary-stars {
+            color: #ffb703;
+            font-size: 1.2rem;
+            margin: 6px 0;
+        }
+
+        .summary-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .review-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 450px;
+        }
+
+        .rev-tag {
+            background: rgba(212, 163, 89, 0.1);
+            border: 1px solid rgba(212, 163, 89, 0.2);
+            color: var(--accent-glow);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .reviews-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 28px;
+            border-radius: var(--radius-md);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.03);
+            font-family: 'Cinzel', serif;
+            line-height: 1;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .reviewer-info h4 {
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .reviewer-info p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .review-body {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .review-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 12px;
+        }
+
+        /* Info & Contact Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            height: 100%;
+        }
+
+        .info-title {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-title i {
+            color: var(--accent);
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 12px 0;
+            font-size: 0.95rem;
+        }
+
+        .day {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .time {
+            text-align: right;
+            color: var(--text-muted);
+        }
+
+        .time.open {
+            color: var(--accent-glow);
+            font-weight: 600;
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(212, 163, 89, 0.1);
+            color: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h5 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-text a:hover {
+            color: var(--accent);
+        }
+
+        /* Map Banner */
+        .map-container {
+            margin-top: 40px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            height: 300px;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(15, 13, 12, 0.8), rgba(15, 13, 12, 0.8)),
+                        url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .map-placeholder i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
+        footer {
+            background: #080706;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 60px 0 30px 0;
+            color: var(--text-muted);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            max-width: 350px;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .footer-col h5 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            .hero-title span {
+                font-size: 2.2rem;
+            }
+            .about-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-images {
+                margin-bottom: 40px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-dark);
+                flex-direction: column;
+                justify-content: center;
+                gap: 24px;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .hero-title span {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-summary {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-pizza-slice"></i>
+                </div>
+                <div class="logo-text">PIZZ' ST LOUP</div>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#a-propos">À Propos</a></li>
+                <li><a href="#menu">Notre Carte</a></li>
+                <li><a href="#avis">Avis Clients</a></li>
+                <li><a href="#contact">Horaires & Accès</a></li>
+                <li>
+                    <a href="tel:0687007926" class="btn-call">
+                        <i class="fa-solid fa-phone"></i> 06 87 00 79 26
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-award"></i> Pizzas Artisanales à Emporter
+                </div>
+                <h1 class="hero-title">
+                    PIZZ' ST LOUP
+                    <span>L'Excellence de la Pâte Croustillante</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Des pizzas préparées avec passion, une pâte pétrie selon la tradition et garnie exclusivement de produits frais de qualité au cœur de Notre-Dame-de-Londres.
+                </p>
+
+                <div class="rating-box">
+                    <div class="rating-score">5.0</div>
+                    <div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="rating-count">Basé sur 115 avis Google certifiés</div>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn-primary">
+                        <i class="fa-solid fa-utensils"></i> Découvrir le Menu
+                    </a>
+                    <a href="tel:0687007926" class="btn-secondary">
+                        <i class="fa-solid fa-phone"></i> Commander (Drive)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <div class="container">
+        <div class="features-bar">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <div class="feature-info">
+                    <h4>Service Drive</h4>
+                    <p>Commandez & récupérez facilement</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <div class="feature-info">
+                    <h4>Pâte Croustillante</h4>
+                    <p>Recette artisanale unique</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="feature-info">
+                    <h4>Produits Frais</h4>
+                    <p>Ingrédients sélectionnés</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-euro-sign"></i>
+                </div>
+                <div class="feature-info">
+                    <h4>10 € - 20 €</h4>
+                    <p>Rapport qualité-prix imbattable</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- À Propos Section -->
+    <section id="a-propos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=800&auto=format&fit=crop" alt="Pizzaiolo au travail" class="about-img-main">
+                    <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=500&auto=format&fit=crop" alt="Pizza sortie du four" class="about-img-sub">
+                    <div class="about-badge-experience">
+                        <span class="num">100%</span>
+                        <span class="txt">Passion & Fraîcheur</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-tag">Notre Savoir-Faire</span>
+                    <h2 class="section-title">Une passion pour le goût et l'authenticité</h2>
+                    <p>
+                        Bienvenue chez **Pizz' St Loup**, votre pizzeria artisanale de référence au pied du Pic Saint-Loup. Chez nous, la pizza est bien plus qu'un simple repas : c'est un art de vivre et un plaisir à partager.
+                    </p>
+                    <p>
+                        Ce qui fait notre renommée ? Une **pâte croustillante et légère**, maturée patiemment, une **sauce tomate maison parfaitement assaisonnée**, et des ingrédients rigoureusement sélectionnés (comme nos fameuses girolles ou nos oignons confits faits maison).
+                    </p>
+                    <ul class="highlight-list">
+                        <li><i class="fa-solid fa-check-circle"></i> Accueil chaleureux et gérants très arrangeants</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Service rapide en drive à emporter</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Présence régulière sur Notre-Dame-de-Londres & Mas-de-Londres</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Dégustation</span>
+                <h2 class="section-title">Notre Carte Artisanale</h2>
+                <p class="section-subtitle">Chaque pizza est façonnée à la main et cuite à la perfection. Découvrez nos spécialités incontournables.</p>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="filterMenu('all')">Toutes</button>
+                <button class="tab-btn" onclick="filterMenu('speciales')">Spécialités St Loup</button>
+                <button class="tab-btn" onclick="filterMenu('classiques')">Les Classiques</button>
+                <button class="tab-btn" onclick="filterMenu('desserts')">Desserts Maison</button>
+            </div>
+
+            <div class="menu-grid">
+
+                <!-- Pizza Londraine -->
+                <div class="menu-card" data-category="speciales">
+                    <div class="menu-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=600&auto=format&fit=crop" alt="Pizza Londraine" class="menu-img">
+                        <span class="menu-badge star">Incontournable</span>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">La Londraine</h3>
+                            <span class="menu-price">14,50 €</span>
+                        </div>
+                        <p class="menu-desc">La grande spécialité locale ! Sauce tomate maison bien assaisonnée, mozzarella di bufala, girolles poêlées au persil et magret séché.</p>
+                        <div class="menu-ingredients">
+                            <span class="ing-tag">Sauce Tomate</span>
+                            <span class="ing-tag">Girolles</span>
+                            <span class="ing-tag">Magret</span>
+                            <span class="ing-tag">Mozzarella</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza Conquérante -->
+                <div class="menu-card" data-category="speciales">
+                    <div class="menu-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600&auto=format&fit=crop" alt="Pizza Conquérante" class="menu-img">
+                        <span class="menu-badge">Coup de Cœur</span>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">La Conquérante</h3>
+                            <span class="menu-price">14,00 €</span>
+                        </div>
+                        <p class="menu-desc">Une alliance gourmande unique d'oignons confits maison, poitrines fumées de pays, crème fraîche légère et cantal AOP.</p>
+                        <div class="menu-ingredients">
+                            <span class="ing-tag">Oignons Confits</span>
+                            <span class="ing-tag">Poitrine Fumée</span>
+                            <span class="ing-tag">Cantal AOP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza Pic Saint-Loup -->
+                <div class="menu-card" data-category="speciales">
+                    <div class="menu-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" alt="Pizza Pic Saint Loup" class="menu-img">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Le Pic St-Loup</h3>
+                            <span class="menu-price">15,00 €</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate, fromage de chèvre fermier du terroir, miel de garrigue, noix croquantes et roquette fraîche.</p>
+                        <div class="menu-ingredients">
+                            <span class="ing-tag">Chèvre Fermier</span>
+                            <span class="ing-tag">Miel</span>
+                            <span class="ing-tag">Noix</span>
+                            <span class="ing-tag">Roquette</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza Reine -->
+                <div class="menu-card" data-category="classiques">
+                    <div class="menu-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=600&auto=format&fit=crop" alt="Pizza Reine" class="menu-img">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">La Classique Reine</h3>
+                            <span class="menu-price">11,50 €</span>
+                        </div>
+                        <p class="menu-desc">Sauce tomate maison assaisonnée, mozzarella fondante, jambon supérieur et champignons de paris frais cuisinés.</p>
+                        <div class="menu-ingredients">
+                            <span class="ing-tag">Sauce Tomate</span>
+                            <span class="ing-tag">Jambon</span>
+                            <span class="ing-tag">Champignons</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 4 Fromages -->
+                <div class="menu-card" data-category="classiques">
+                    <div class="menu-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1573821663912-569905455b1c?q=80&w=600&auto=format&fit=crop" alt="Pizza 4 Fromages" class="menu-img">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">4 Fromages Intense</h3>
+                            <span class="menu-price">13,00 €</span>
+                        </div>
+                        <p class="menu-desc">Pour les amoureux du fromage : Mozzarella, Gorgonzola AOP, Gorgonzola, Cantal et chèvre, pointe d'origan.</p>
+                        <div class="menu-ingredients">
+                            <span class="ing-tag">Gorgonzola</span>
+                            <span class="ing-tag">Chèvre</span>
+                            <span class="ing-tag">Cantal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tiramisu Maison -->
+                <div class="menu-card" data-category="desserts">
+                    <div class="menu-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop" alt="Tiramisu Maison" class="menu-img">
+                        <span class="menu-badge star">Dessert Popular</span>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Tiramisu Café Tradition</h3>
+                            <span class="menu-price">4,50 €</span>
+                        </div>
+                        <p class="menu-desc">Recette familiale italienne faite maison chaque matin, mascarpone onctueux et biscuit imbibé d'espresso puissant.</p>
+                        <div class="menu-ingredients">
+                            <span class="ing-tag">Fait Maison</span>
+                            <span class="ing-tag">Mascarpone</span>
+                            <span class="ing-tag">Café</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Avis Section -->
+    <section id="avis">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Retours Expériences</span>
+                <h2 class="section-title">Ce que disent nos clients</h2>
+                <p class="section-subtitle">Note moyenne irréprochable basée sur plus de 100 avis Google Maps.</p>
+            </div>
+
+            <div class="reviews-summary">
+                <div class="summary-big">
+                    <div class="summary-num">5.0</div>
+                    <div class="summary-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="summary-text">115 avis vérifiés</div>
+                </div>
+                <div class="review-tags">
+                    <span class="rev-tag"><i class="fa-solid fa-thumbs-up"></i> Pâte croustillante</span>
+                    <span class="rev-tag"><i class="fa-solid fa-heart"></i> Produits frais</span>
+                    <span class="rev-tag"><i class="fa-solid fa-smile"></i> Accueil chaleureux (7)</span>
+                    <span class="rev-tag"><i class="fa-solid fa-pizza-slice"></i> Girolles (3)</span>
+                    <span class="rev-tag"><i class="fa-solid fa-ice-cream"></i> Desserts (14)</span>
+                </div>
+            </div>
+
+            <div class="reviews-slider">
+
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar">A</div>
+                            <div class="reviewer-info">
+                                <h4>Astic Pierre</h4>
+                                <p>Local Guide · 16 avis</p>
+                            </div>
+                        </div>
+                        <p class="review-body">
+                            "Excellente pizza, on aime la pâte croustillante et la sauce tomate bien assaisonnée. Un vrai régal, j’ai aussi goûté la conquérante, les oignons confits avec la poitrine c’est top ! Du bon boulot."
+                        </p>
+                    </div>
+                    <div class="review-footer">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span>Visité en février</span>
+                    </div>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar" style="background: linear-gradient(135deg, #43a047, #1b5e20);">N</div>
+                            <div class="reviewer-info">
+                                <h4>Noémi Gardet</h4>
+                                <p>Local Guide · 40 avis</p>
+                            </div>
+                        </div>
+                        <p class="review-body">
+                            "C'était notre première pizza dégustée chez eux aujourd'hui, et certainement pas la dernière ! 😀 Accueil chaleureux, les gérants sont très arrangeants, et en plus les pizzas sont un vrai délice !"
+                        </p>
+                    </div>
+                    <div class="review-footer">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span>Visité en mai</span>
+                    </div>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar" style="background: linear-gradient(135deg, #1e88e5, #1565c0);">M</div>
+                            <div class="reviewer-info">
+                                <h4>Meli Melo</h4>
+                                <p>Client Fidèle · 3 avis</p>
+                            </div>
+                        </div>
+                        <p class="review-body">
+                            "Nous commandons régulièrement des pizzas car elles sont très bonnes ! Et parfois nous n'avons pas la patience d'attendre que le camion soit sur Mas de Londres, alors nous allons jusque sur Notre Dame."
+                        </p>
+                    </div>
+                    <div class="review-footer">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span>Visité en octobre</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Info & Contact Section -->
+    <section id="contact" style="background-color: rgba(24, 21, 20, 0.3);">
+        <div class="container">
+            <div class="info-grid">
+                
+                <!-- Horaires -->
+                <div class="info-card">
+                    <h3 class="info-title">
+                        <i class="fa-regular fa-clock"></i> Horaires d'Ouverture
+                    </h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td class="day">Lundi</td>
+                            <td class="time">Fermé</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Mardi</td>
+                            <td class="time open">18:00 – 21:30</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Mercredi</td>
+                            <td class="time open">18:00 – 21:30</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Jeudi</td>
+                            <td class="time open">18:00 – 21:30</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Vendredi</td>
+                            <td class="time open">18:00 – 22:00</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Samedi</td>
+                            <td class="time open">18:00 – 22:00</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Dimanche</td>
+                            <td class="time open">18:00 – 21:30</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Contact & Localisation -->
+                <div class="info-card">
+                    <h3 class="info-title">
+                        <i class="fa-solid fa-location-dot"></i> Contact & Adresse
+                    </h3>
+                    <ul class="contact-list">
+                        <li class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-map-pin"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h5>Adresse</h5>
+                                <p>Rue de la Garenne, Le Colombier<br>34380 Notre-Dame-de-Londres</p>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Plus emplacements itinérants (Mas-de-Londres)</p>
+                            </div>
+                        </li>
+                        <li class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h5>Téléphone (Commandes & Drive)</h5>
+                                <a href="tel:0687007926">06 87 00 79 26</a>
+                            </div>
+                        </li>
+                        <li class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h5>Réseaux Sociaux</h5>
+                                <a href="https://facebook.com" target="_blank">Suivez-nous sur Facebook</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Map Placeholder / Banner -->
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <h4 style="color:#fff; font-size:1.3rem; margin-bottom:8px;">Venez Récupérer Vos Pizzas</h4>
+                    <p style="color:var(--text-muted); margin-bottom:16px;">Pizz' St Loup · Rue de la Garenne, 34380 Notre-Dame-de-Londres</p>
+                    <a href="https://maps.google.com/?q=Rue+de+la+Garenne+Le+Colombier+34380+Notre-Dame-de-Londres" target="_blank" class="btn-primary" style="padding:10px 24px; font-size:0.9rem;">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Obtenir l'Itinéraire Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-pizza-slice"></i>
+                        </div>
+                        <div class="logo-text">PIZZ' ST LOUP</div>
+                    </a>
+                    <p>
+                        Pizzeria artisanale d'exception à Notre-Dame-de-Londres. Pâte croustillante, ingrédients de saison et service drive rapide.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fa-solid fa-phone"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Navigation</h5>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#a-propos">À Propos</a></li>
+                        <li><a href="#menu">Menu & Carte</a></li>
+                        <li><a href="#avis">Avis Clients</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Informations</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Service Drive</a></li>
+                        <li><a href="#">Vente à emporter</a></li>
+                        <li><a href="#">Gammes de prix : 10€ - 20€</a></li>
+                        <li><a href="#">Code Plus: RQGF+3J</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pizz' St Loup. Tous droits réservés. Pizzeria Artisanale.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Integré -->
+    <script>
+        // Header scroll behavior
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-xmark');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Menu Filtering System
+        function filterMenu(category) {
+            // Update active tab button
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter Menu Cards
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
